@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030610">
+  <title>Realtime 3D Earth · Interactive WebGL globe</title>
+  <meta name="description" content="Explore day and night on a rotating Earth with live UTC sunlight and NASA imagery. Customize the view and embed it on your site with a few lines of JavaScript.">
+  <meta property="og:image" content="https://gaozq.tech/Realtime_3D_Earth/docs/earth.jpg">
+  <link rel="icon" href="./demo/globe.svg">
+  <link rel="preload" href="./demo/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./demo/style.css">
+  <script type="module" src="./demo/main.js"></script>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <main>
+    <div id="earth"><noscript><img src="./assets/poster.webp" alt="Earth seen from space"></noscript></div>
+    <div id="bounds" aria-hidden="true"></div>
+    <header>
+      <h1><img width="38" height="38" src="./demo/globe.svg" alt="">Realtime 3D Earth</h1>
+      <nav aria-label="Resources">
+        <a href="https://github.com/likecanyon/Realtime_3D_Earth#readme" target="_blank" rel="noopener" aria-label="Documentation"><svg aria-hidden="true"><use href="./demo/icons.svg#book"/></svg><span>Docs</span></a>
+        <a href="https://github.com/likecanyon/Realtime_3D_Earth" target="_blank" rel="noopener" aria-label="GitHub repository"><svg aria-hidden="true"><use href="./demo/icons.svg#github"/></svg><span>GitHub</span></a>
+        <button class="primary" id="embed"><svg aria-hidden="true"><use href="./demo/icons.svg#code"/></svg> Embed</button>
+      </nav>
+    </header>
+
+    <aside id="settings" class="glass" aria-label="Globe settings" hidden>
+      <button id="panel-toggle" aria-expanded="true" aria-controls="panel">
+        <svg aria-hidden="true"><use href="./demo/icons.svg#settings"/></svg> <span>Globe settings</span> <svg aria-hidden="true"><use href="./demo/icons.svg#up"/></svg>
+      </button>
+      <div id="panel">
+        <div class="adjustments">
+          <label for="speed"><svg aria-hidden="true"><use href="./demo/icons.svg#rotation"/></svg>Rotation speed <output id="speed-value" for="speed"></output></label>
+          <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1">
+          <label for="light"><svg aria-hidden="true"><use href="./demo/icons.svg#sun"/></svg>Sunlight <output id="light-value" for="light"></output></label>
+          <input id="light" type="range" min="0" max="200" value="100">
+        </div>
+        <div class="layers">
+          <h2>Layers</h2>
+          <label><svg aria-hidden="true"><use href="./demo/icons.svg#cloud"/></svg>Clouds <input type="checkbox" role="switch" id="clouds" checked></label>
+          <label><svg aria-hidden="true"><use href="./demo/icons.svg#city"/></svg>City lights <input type="checkbox" role="switch" id="cityLights" checked></label>
+          <label><svg aria-hidden="true"><use href="./demo/icons.svg#air"/></svg>Atmosphere <input type="checkbox" role="switch" id="atmosphere" checked></label>
+        </div>
+        <button id="reset"><svg aria-hidden="true"><use href="./demo/icons.svg#reset"/></svg> Reset settings</button>
+      </div>
+    </aside>
+
+    <div class="view" hidden>
+      <div class="dock glass" role="group" aria-label="View controls">
+        <button id="rotation" class="icon-button " aria-label="Pause rotation" title="Pause rotation"><svg aria-hidden="true"><use href="./demo/icons.svg#pause"/></svg></button>
+        <i></i>
+        <button id="minus" class="icon-button " aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true"><use href="./demo/icons.svg#minus"/></svg></button>
+        <input id="zoom" type="range" min="50" max="300" value="100" aria-label="Zoom">
+        <button id="plus" class="icon-button " aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true"><use href="./demo/icons.svg#plus"/></svg></button>
+        <button id="zoom-value" title="Reset zoom" aria-label="Reset zoom">100%</button>
+        <i></i>
+        <button id="reset-view" class="icon-button " aria-label="Reset view" title="Reset view"><svg aria-hidden="true"><use href="./demo/icons.svg#reset"/></svg></button>
+        <button id="fullscreen" class="icon-button " aria-label="Enter fullscreen" title="Enter fullscreen"><svg aria-hidden="true"><use href="./demo/icons.svg#expand"/></svg></button>
+      </div>
+      <div class="hint"><svg aria-hidden="true"><use href="./demo/icons.svg#hand"/></svg> Drag to rotate <b>·</b> <span id="zoom-hint">Scroll to zoom</span></div>
+    </div>
+    <p class="fallback glass" role="status" hidden>Static view · Interactive Earth requires WebGL2 and all three maps.</p>
+
+    <footer>
+      <div class="clock">
+        <div><span class="beacon"></span><time id="clock"></time> <span>UTC</span></div>
+        <time id="date"></time>
+      </div>
+      <a href="https://github.com/likecanyon/Realtime_3D_Earth/blob/main/CREDITS.md" target="_blank" rel="noopener">Imagery by <strong>NASA</strong> <svg aria-hidden="true"><use href="./demo/icons.svg#external"/></svg></a>
+    </footer>
+  </main>
+
+  <dialog id="embed-dialog" class="glass" aria-labelledby="embed-title">
+    <div class="dialog-head"><h2 id="embed-title"><svg aria-hidden="true"><use href="./demo/icons.svg#code"/></svg> Embed Earth</h2><button id="close" class="icon-button " aria-label="Close" title="Close"><svg aria-hidden="true"><use href="./demo/icons.svg#close"/></svg></button></div>
+    <p>Paste this HTML into your page. It starts with your current globe settings and uses live UTC sunlight.</p>
+    <fieldset>
+      <legend>Layout</legend>
+      <label><input type="radio" name="layout" value="globe" checked>Interactive globe</label>
+      <label><input type="radio" name="layout" value="background">Background</label>
+    </fieldset>
+    <pre tabindex="0"><code id="snippet"></code></pre>
+    <div class="dialog-actions">
+      <a href="https://github.com/likecanyon/Realtime_3D_Earth#configuration" target="_blank" rel="noopener">API documentation <svg aria-hidden="true"><use href="./demo/icons.svg#external"/></svg></a>
+      <button id="copy" class="primary"><svg aria-hidden="true"><use href="./demo/icons.svg#copy"/></svg> <span aria-live="polite">Copy code</span></button>
+    </div>
+    <p class="attribution">Please credit <a href="https://github.com/likecanyon/Realtime_3D_Earth/blob/main/CREDITS.md" target="_blank" rel="noopener">NASA Earth Observatory</a> when using this imagery.</p>
+  </dialog>
+</body>
+</html>
