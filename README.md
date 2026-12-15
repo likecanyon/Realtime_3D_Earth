@@ -2,7 +2,7 @@
 
 An interactive WebGL2 globe for websites and a live wallpaper for Windows. Earth opens with **China facing the viewer at 105°E, 35°N**. Watch the day–night boundary move across NASA imagery or drag to a different hemisphere. The JavaScript library has **zero runtime dependencies** and needs no build step or API key.
 
-**[Explore the live demo](https://gaozq.tech/Realtime_3D_Earth/)** · [Windows wallpaper](#windows-wallpaper) · [Installation](#installation) · [Configuration](#configuration) · [API](#api) · [Contributing](CONTRIBUTING.md)
+**[Explore the live demo](https://gaozq.tech/Realtime_3D_Earth/)** · [Windows Live Wallpaper](#windows-live-wallpaper) · [Installation](#installation) · [Configuration](#configuration) · [API](#api) · [Contributing](CONTRIBUTING.md)
 
 [![China at dusk with city lights across East Asia and the globe settings open](docs/earth.jpg)](https://gaozq.tech/Realtime_3D_Earth/)
 
@@ -20,26 +20,67 @@ Open **Globe settings**, enter **Longitude** and **Latitude** in decimal degrees
 
 Use negative longitude for west and negative latitude for south. **Reset view** returns to your selected coordinates at 100% zoom. **Reset settings** clears the selection and restores the default view over China. A fresh visit without coordinates starts rotating from China unless reduced motion is enabled.
 
-## Windows wallpaper
+<a name="windows-wallpaper"></a>
 
-**[Download the live ZIP](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-Lively.zip)** · [Download the 4K still](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-4K.jpg) · [Live preview](https://gaozq.tech/Realtime_3D_Earth/wallpaper/)
+## Windows Live Wallpaper
+
+**[Download the Lively ZIP](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-Lively.zip)** · [Live preview](https://gaozq.tech/Realtime_3D_Earth/wallpaper/) · [4K still image](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-4K.jpg)
 
 [![A clean desktop wallpaper showing China at dusk against a field of stars](docs/wallpaper.jpg)](https://gaozq.tech/Realtime_3D_Earth/wallpaper/)
 
-### Live sunlight with Lively Wallpaper
+<a name="live-sunlight-with-lively-wallpaper"></a>
 
-1. Install the free, open-source [Lively Wallpaper](https://www.rocksdanister.com/lively/) for Windows 10 or 11. Use the current version with its WebView2 player.
-2. Download **Realtime-3D-Earth-Lively.zip** above. Drag the ZIP directly into Lively and select **Realtime 3D Earth** in the library. Keep the ZIP compressed.
-3. Right-click the wallpaper and choose **Customize**. Enter your **Longitude** and **Latitude** using the [same signed coordinates](#choose-a-view) as the demo. Lively saves these values. Leave **Rotation speed** at **0** to keep your location facing you.
-4. Adjust globe size, horizontal position, clouds, city lights, atmosphere or stars as desired.
+### Install Lively and import Earth
 
-If you imported an older ZIP without coordinate fields, download and import the updated ZIP. The archive starts at 105°E, 35°N. To match a custom website view, enter the same two numbers in Lively.
+1. Install [Lively Wallpaper](https://livelywallpaper.net/) for Windows 10 or 11 from the Microsoft Store or download the `.exe` under **Assets** on the [official release page](https://github.com/lively-community/lively/releases/latest). Open Lively from the Start menu.
+2. Download [Realtime-3D-Earth-Lively.zip](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-Lively.zip) and drag it directly into Lively's **Library**. **Keep the ZIP compressed.**
+3. Select **Realtime 3D Earth** in the library to apply it. The wallpaper opens over China. Lively's WebView2 player loads the renderer and imagery from the package, so it works offline.
 
-The ZIP includes the renderer and all four images. It works offline without a local server. At speed **0**, sunlight updates every 30 seconds. At **6 degrees per minute**, the globe completes one rotation per hour. Setting the speed back to 0 restores your chosen coordinates. Try a [fixed view over Sydney](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?longitude=151.2093&latitude=-33.8688) or [rotate from New York](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?longitude=-74.006&latitude=40.7128&speed=6).
+### Choose one or more monitors
+
+With one monitor, you can [skip to customization](#customize-your-view). For multiple monitors, click the **numbered monitor icon** next to **+** in Lively's top bar and open **Placement Method**.
+
+| Placement | Result |
+| --- | --- |
+| **Screen** | Select a numbered display, then apply Earth from the library to that screen alone. |
+| **Span** | One wide scene stretches across the desktop. The globe can cross the gap between monitors. |
+| **Duplicate** | Each screen gets a complete globe. Choose this if Earth only appears on your laptop. Windows can keep the desktop extended. |
+
+### Customize your view
+
+Right-click **Realtime 3D Earth** in the library and choose **Customise**. You can also click the **palette icon** below the monitor previews to [open the controls for the active wallpaper](docs/lively-palette.jpg).
+
+<p align="center">
+  <a href="docs/lively-displays.jpg"><img src="docs/lively-displays.jpg" width="400" alt="Lively showing three numbered screens with Duplicate selected on the right"></a>
+  <a href="docs/lively-customise.jpg"><img src="docs/lively-customise.jpg" width="400" alt="Earth’s customization panel with coordinates, three sliders and four visual effects"></a>
+</p>
+
+*[Lively Wallpaper 2.2.1.0](https://github.com/lively-community/lively/releases/tag/v2.2.1.0) with Chinese menus. The first screenshot shows **Duplicate** (复制) on three screens. The second shows **Customise** (自定义) with a smaller globe shifted to the right.*
+
+To keep a city facing you, set **Rotation speed** to **0** and enter its [coordinates](#choose-a-view) as decimal numbers. For [Sydney](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?longitude=151.2093&latitude=-33.8688), enter `151.2093` for longitude and `-33.8688` for latitude. Lively saves your settings.
+
+| Control (default) | How to use it |
+| --- | --- |
+| Longitude (105) | Enter −180 to 180. Use negative numbers for west. |
+| Latitude (35) | Enter −90 to 90. Use negative numbers for south. |
+| Rotation speed (0°/min) | Choose 0–60° per minute. At 6°/min, one turn takes an hour. Return to 0 to restore your chosen view. |
+| Globe size (80%) | Set the diameter to 35–90% of the shorter screen dimension. |
+| Horizontal position (50%) | Move the globe from 20% to 80% across the screen. Try 70% to leave room for icons on the left. |
+| Visual effects (all on) | Toggle **Clouds**, **City lights**, **Atmosphere** (the blue glow) and **Stars** independently. |
+
+If the coordinate fields are missing, import the latest wallpaper ZIP and select the new library entry.
+
+### Live sunlight and performance
+
+The Sun follows your PC's UTC clock. Sunrise and sunset follow the current time, while cloud cover and city lights come from [historical NASA imagery](CREDITS.md).
+
+- **Fixed view** — At speed **0**, the wallpaper refreshes sunlight every **30 seconds** while active. This saves GPU work and keeps sunrise and sunset moving.
+- **Rotating view** — At any speed above zero, the wallpaper targets **20 frames per second** and recalculates sunlight on each frame. [Preview rotation from New York at 6°/min](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?longitude=-74.006&latitude=40.7128&speed=6).
+- **Paused in Lively** — Both rotation and sunlight stop. On resume, lighting catches up to the current time. In **Settings → Performance**, you can [pause playback](https://github.com/lively-community/lively/wiki/Performance) during full-screen games or while on battery power.
 
 ### Static background without an app
 
-Save the **3840 × 2160 JPG** above. In File Explorer, right-click the image and choose **Set as desktop background**. The still captures dusk over China. Both downloads are also available from **Wallpaper** in the demo.
+Save the [3840 × 2160 JPG of China at dusk](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-4K.jpg). In File Explorer, right-click the image and choose **Set as desktop background**. Both downloads are also available from **Wallpaper** in the demo.
 
 ## Installation
 
@@ -220,7 +261,7 @@ The fragment shader projects three 2048 × 1024 WebP maps onto an orthographic s
 | [index.html](index.html) and [demo/](demo/) | Full-screen demo, star field and embed generator |
 | [wallpaper/](wallpaper/) and [downloads/](downloads/) | Desktop view, Lively settings, offline ZIP and 4K image |
 | [tools/package_wallpaper.py](tools/package_wallpaper.py) | Rebuild the Lively ZIP using the Python standard library |
-| [tests/](tests/) and [docs/](docs/) | Tests and browser screenshots, including the [embed dialog](docs/embed.jpg) |
+| [tests/](tests/) and [docs/](docs/) | Tests and screenshots of the browser demo, [embed dialog](docs/embed.jpg) and Windows wallpaper controls |
 
 ## Development and deployment
 
