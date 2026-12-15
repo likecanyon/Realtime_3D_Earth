@@ -17,7 +17,8 @@ def package():
         "LivelyProperties.json": (SOURCE / "LivelyProperties.json").read_bytes(),
         "thumbnail.jpg": (ROOT / "docs" / "wallpaper.jpg").read_bytes(),
     }
-    for pattern in ("LICENSE", "CREDITS.md", "src/*.js", "demo/stars.js", "wallpaper/main.js", "assets/*.webp"):
+    for pattern in ("LICENSE", "CREDITS.md", "src/*.js", "demo/stars.js", "demo/coordinates.js",
+                    "wallpaper/main.js", "assets/*.webp"):
         for path in ROOT.glob(pattern):
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
 

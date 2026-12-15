@@ -1,7 +1,17 @@
 {
+  "longitude": {
+    "type": "textbox",
+    "text": "Longitude (−180 to 180, negative west)",
+    "value": "105"
+  },
+  "latitude": {
+    "type": "textbox",
+    "text": "Latitude (−90 to 90, negative south)",
+    "value": "35"
+  },
   "speed": {
     "type": "slider",
-    "text": "Rotation speed (degrees per minute, 0 faces China)",
+    "text": "Rotation speed (degrees per minute, 0 holds your view)",
     "min": 0, "max": 60, "value": 0, "step": 1
   },
   "size": {

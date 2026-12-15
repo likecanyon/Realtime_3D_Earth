@@ -1,16 +1,21 @@
 import Earth from '../src/earth.js';
 import { paintSky } from '../demo/stars.js';
+import { parseCoordinate, readView } from '../demo/coordinates.js';
 
 const host = document.querySelector('#earth');
 const stars = document.querySelector('#stars');
+const params = new URLSearchParams(location.search);
 const earth = new Earth(host, {
+  ...readView(params),
   autoRotate: false,
   interactive: false,
   size: 0.8,
   fps: 20,
   maxPixelRatio: 1,
 });
-const home = earth.getOptions();
+// Keep the chosen coordinates separate from the moving camera.
+const { longitude, latitude } = earth.getOptions();
+const home = { longitude, latitude };
 let speed = 0;
 let paused = false;
 let resizeTimer;
@@ -36,9 +41,17 @@ function updateMotion() {
 // Lively delivers the saved values once on load and again after each edit.
 window.livelyPropertyListener = (name, value) => {
   switch (name) {
+    case 'longitude':
+    case 'latitude': {
+      const degrees = parseCoordinate(name, value);
+      if (degrees === null) return;
+      home[name] = degrees;
+      earth.setOptions(home);
+      break;
+    }
     case 'speed':
       speed = Number(value);
-      if (!speed) earth.setOptions({ longitude: home.longitude, latitude: home.latitude });
+      if (!speed) earth.setOptions(home);
       updateMotion();
       break;
     case 'size':
@@ -66,5 +79,5 @@ window.livelyWallpaperPlaybackChanged = state => {
 };
 
 // The hosted preview also accepts a rotation speed in degrees per minute.
-const previewSpeed = Number(new URLSearchParams(location.search).get('speed'));
+const previewSpeed = Number(params.get('speed'));
 if (previewSpeed > 0 && previewSpeed <= 60) window.livelyPropertyListener('speed', previewSpeed);

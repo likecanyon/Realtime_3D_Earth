@@ -1,6 +1,7 @@
 import Earth from '../src/earth.js';
 import { paintSky } from './stars.js';
 import { bindEmbed } from './embed.js';
+import { parseCoordinate, readView } from './coordinates.js';
 
 const $ = selector => document.querySelector(selector);
 const compact = matchMedia('(max-width: 1000px), (max-height: 640px)');
@@ -9,6 +10,56 @@ const compact = matchMedia('(max-width: 1000px), (max-height: 640px)');
 const earth = new Earth('#earth', { wheelZoom: true });
 const original = earth.getOptions();
 const layers = ['clouds', 'cityLights', 'atmosphere'];
+const coordinateForm = $('#coordinates');
+let selectedView = readView(new URLSearchParams(location.search));
+
+function showView(view) {
+  for (const field of coordinateForm.querySelectorAll('input')) {
+    field.value = view[field.name];
+    field.setCustomValidity('');
+  }
+  const preview = $('.wallpaper-preview');
+  const note = $('#wallpaper-coordinates');
+  preview.href = selectedView ? './wallpaper/?' + new URLSearchParams(selectedView) : './wallpaper/';
+  note.hidden = !selectedView;
+  note.textContent = `To match the preview, enter longitude ${view.longitude}° and latitude ${view.latitude}°. The ZIP starts over China.`;
+}
+
+function saveView(view) {
+  selectedView = view;
+  const url = new URL(location.href);
+  for (const axis of ['longitude', 'latitude']) {
+    if (view) url.searchParams.set(axis, view[axis]);
+    else url.searchParams.delete(axis);
+  }
+  history.replaceState(null, '', url);
+  showView(view ?? original);
+}
+
+if (selectedView) earth.setOptions({ ...selectedView, autoRotate: false });
+showView(selectedView ?? original);
+
+coordinateForm.addEventListener('input', event => event.target.setCustomValidity(''));
+coordinateForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const view = {};
+  for (const field of coordinateForm.querySelectorAll('input')) {
+    const value = parseCoordinate(field.name, field.value);
+    if (value === null) {
+      const limit = field.name === 'longitude' ? 180 : 90;
+      field.setCustomValidity(`Enter a number between −${limit} and ${limit}.`);
+      field.reportValidity();
+      return;
+    }
+    view[field.name] = value;
+  }
+  earth.setOptions({ ...view, autoRotate: false });
+  saveView(view);
+  if (compact.matches) {
+    collapse(true);
+    toggle.focus();
+  }
+});
 
 // Fit the initial sphere to the UI while letting zoom fill the whole canvas.
 function layout() {
@@ -77,10 +128,14 @@ $('#minus').onclick = () => earth.setOptions({ zoom: Math.round(earth.getOptions
 $('#plus').onclick = () => earth.setOptions({ zoom: Math.round(earth.getOptions().zoom * 100 + 10) / 100 });
 $('#reset-view').onclick = () => {
   const { longitude, latitude, zoom } = original;
-  earth.setOptions({ longitude, latitude, zoom });
+  earth.setOptions(selectedView
+    ? { ...selectedView, zoom, autoRotate: false }
+    : { longitude, latitude, zoom });
+  showView(selectedView ?? original);
 };
 $('#reset').onclick = () => {
   earth.setOptions(original);
+  saveView(null);
   layout();
 };
 

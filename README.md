@@ -8,7 +8,17 @@ An interactive WebGL2 globe for websites and a live wallpaper for Windows. Earth
 
 The Sun follows the device's UTC clock. Daytime color, cloud cover and city lights come from historical [NASA Earth Observatory composites](CREDITS.md). Dragging moves the camera independently of the Sun. Pausing rotation keeps sunrise and sunset moving.
 
-The demo starts rotating from China. To keep China in view, pause rotation and click **Reset view**. For a fixed camera in your own website, pass `{ autoRotate: false }`.
+## Choose a view
+
+Open **Globe settings**, enter **Longitude** and **Latitude** in decimal degrees, then select **Go**. The camera centers on that location and stops rotating. Sunlight continues to follow UTC. Copy the page URL to bookmark or share the view, or select **Embed** to use it on your website.
+
+| Location | Longitude (−180 to 180) | Latitude (−90 to 90) |
+| --- | ---: | ---: |
+| [China · default](https://gaozq.tech/Realtime_3D_Earth/?longitude=105&latitude=35) | 105 | 35 |
+| [New York City](https://gaozq.tech/Realtime_3D_Earth/?longitude=-74.006&latitude=40.7128) | −74.006 | 40.7128 |
+| [Sydney](https://gaozq.tech/Realtime_3D_Earth/?longitude=151.2093&latitude=-33.8688) | 151.2093 | −33.8688 |
+
+Use negative longitude for west and negative latitude for south. **Reset view** returns to your selected coordinates at 100% zoom. **Reset settings** clears the selection and restores the default view over China. A fresh visit without coordinates starts rotating from China unless reduced motion is enabled.
 
 ## Windows wallpaper
 
@@ -20,9 +30,12 @@ The demo starts rotating from China. To keep China in view, pause rotation and c
 
 1. Install the free, open-source [Lively Wallpaper](https://www.rocksdanister.com/lively/) for Windows 10 or 11. Use the current version with its WebView2 player.
 2. Download **Realtime-3D-Earth-Lively.zip** above. Drag the ZIP directly into Lively and select **Realtime 3D Earth** in the library. Keep the ZIP compressed.
-3. Right-click the wallpaper and choose **Customize** to change rotation speed, globe size, horizontal position, clouds, city lights, atmosphere or stars.
+3. Right-click the wallpaper and choose **Customize**. Enter your **Longitude** and **Latitude** using the [same signed coordinates](#choose-a-view) as the demo. Lively saves these values. Leave **Rotation speed** at **0** to keep your location facing you.
+4. Adjust globe size, horizontal position, clouds, city lights, atmosphere or stars as desired.
 
-The ZIP includes the renderer and all four images. It works offline without a local server. At speed **0**, the camera stays above China and sunlight updates every 30 seconds. At **6 degrees per minute**, the globe completes one rotation per hour. Setting the speed back to 0 restores the China view. [Preview a rotating globe](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?speed=6).
+If you imported an older ZIP without coordinate fields, download and import the updated ZIP. The archive starts at 105°E, 35°N. To match a custom website view, enter the same two numbers in Lively.
+
+The ZIP includes the renderer and all four images. It works offline without a local server. At speed **0**, sunlight updates every 30 seconds. At **6 degrees per minute**, the globe completes one rotation per hour. Setting the speed back to 0 restores your chosen coordinates. Try a [fixed view over Sydney](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?longitude=151.2093&latitude=-33.8688) or [rotate from New York](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?longitude=-74.006&latitude=40.7128&speed=6).
 
 ### Static background without an app
 
@@ -57,6 +70,23 @@ python -m http.server 8000 --bind 127.0.0.1
 Open [the local demo](http://127.0.0.1:8000/). For your own site, copy both directories under `vendor/earth/` and change the import to `./vendor/earth/src/earth.js`. Textures resolve relative to the module, so the same files work under a project subdirectory. Keep the [license](LICENSE) and [credits](CREDITS.md) with your distribution.
 
 ## Usage
+
+### Center on a location
+
+Use `longitude` and `latitude` to select a geographic location. The separate `centerX` and `centerY` options position the globe within its container.
+
+```js
+import Earth from "./src/earth.js";
+
+const earth = new Earth("#earth", {
+  longitude: -74.006,
+  latitude: 40.7128,
+  autoRotate: false
+});
+
+// Move the same globe to Sydney.
+earth.setOptions({ longitude: 151.2093, latitude: -33.8688 });
+```
 
 ### Full-width background
 

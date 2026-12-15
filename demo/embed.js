@@ -6,7 +6,7 @@ function snippet(options, background) {
     ? 'position:absolute;inset:0;pointer-events:none'
     : 'width:100%;height:min(80vw, 540px)';
   const settings = [
-    `longitude: ${longitude.toFixed(2)}, latitude: ${latitude.toFixed(2)},`,
+    `longitude: ${+longitude.toFixed(6)}, latitude: ${+latitude.toFixed(6)},`,
     `zoom: ${+zoom.toFixed(3)}, rotationSpeed: ${+rotationSpeed.toFixed(2)},`,
     `autoRotate: ${autoRotate}, sunlight: ${sunlight},`,
     `clouds: ${clouds}, cityLights: ${cityLights}, atmosphere: ${atmosphere},`,

@@ -32,6 +32,16 @@
         <svg aria-hidden="true"><use href="./demo/icons.svg#settings"/></svg> <span>Globe settings</span> <svg aria-hidden="true"><use href="./demo/icons.svg#up"/></svg>
       </button>
       <div id="panel">
+        <form id="coordinates" aria-label="Set view center">
+          <label>Longitude
+            <input name="longitude" id="longitude" type="text" required spellcheck="false" autocomplete="off" aria-describedby="coordinate-help">
+          </label>
+          <label>Latitude
+            <input name="latitude" id="latitude" type="text" required spellcheck="false" autocomplete="off" aria-describedby="coordinate-help">
+          </label>
+          <button type="submit" class="primary" title="Center the globe and pause rotation">Go</button>
+          <small id="coordinate-help">Use negative values for west or south.</small>
+        </form>
         <div class="adjustments">
           <label for="speed"><svg aria-hidden="true"><use href="./demo/icons.svg#rotation"/></svg>Rotation speed <output id="speed-value" for="speed"></output></label>
           <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1">
@@ -82,7 +92,8 @@
       <img src="./docs/wallpaper.jpg" width="800" height="450" loading="lazy" alt="China at dusk, surrounded by stars">
       <span>Live preview <svg aria-hidden="true"><use href="./demo/icons.svg#external"/></svg></span>
     </a>
-    <p>Drag the ZIP into <a href="https://www.rocksdanister.com/lively/" target="_blank" rel="noopener">Lively Wallpaper</a> for a live view over China. Sunlight follows UTC even offline. Use <strong>Customize</strong> to turn on rotation.</p>
+    <p>Drag the ZIP into <a href="https://www.rocksdanister.com/lively/" target="_blank" rel="noopener">Lively Wallpaper</a>. Right-click the wallpaper and choose <strong>Customize</strong> to enter longitude and latitude. Leave speed at 0 to hold the view as sunlight changes.</p>
+    <p id="wallpaper-coordinates" hidden></p>
     <div class="wallpaper-downloads">
       <a class="primary" href="./downloads/Realtime-3D-Earth-Lively.zip" download>Live wallpaper · ZIP</a>
       <a href="./downloads/Realtime-3D-Earth-4K.jpg" download>4K image · JPG</a>

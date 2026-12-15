@@ -3,7 +3,7 @@
   "Title": "Realtime 3D Earth",
   "Thumbnail": "thumbnail.jpg",
   "Preview": null,
-  "Desc": "A view over China with real-time UTC sunlight. Adjust rotation, size and layers in Customize. Imagery by NASA Earth Observatory.",
+  "Desc": "Live UTC sunlight over your chosen coordinates. Open Customize to change the view from China, adjust rotation or toggle layers. Imagery by NASA Earth Observatory.",
   "Author": "likecanyon",
   "License": "MIT for code. See CREDITS.md for NASA imagery.",
   "Contact": "https://github.com/likecanyon/Realtime_3D_Earth",

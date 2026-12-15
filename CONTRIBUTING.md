@@ -43,7 +43,7 @@ Before submitting a visual change, check a narrow phone layout and a wide deskto
 
 ## Windows wallpaper
 
-Preview the [clean wallpaper](http://127.0.0.1:8000/wallpaper/) through the same static server. Add `?speed=6` to test rotation. After editing the library, maps, star field, thumbnail or wallpaper files, rebuild and commit the offline archive.
+Preview the [clean wallpaper](http://127.0.0.1:8000/wallpaper/) through the same static server. Add `?longitude=151.2093&latitude=-33.8688&speed=6` to test rotation from a custom view. After editing the library, maps, coordinate parser, star field, thumbnail or wallpaper files, rebuild and commit the offline archive.
 
 ```sh
 python tools/package_wallpaper.py

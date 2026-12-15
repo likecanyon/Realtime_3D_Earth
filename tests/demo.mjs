@@ -69,9 +69,38 @@ try {
   await page.locator('#earth canvas').press('ArrowRight');
   await page.click('#reset-view');
   await page.click('#embed');
-  assert.match(await page.textContent('#snippet'), /longitude: 105\.00, latitude: 35\.00/);
+  assert.match(await page.textContent('#snippet'), /longitude: 105, latitude: 35/);
   await page.keyboard.press('Escape');
+
+  // Applying coordinates stops rotation and preserves signed decimal degrees.
+  await page.click('#rotation');
+  await page.fill('#longitude', '-74.006');
+  await page.fill('#latitude', '91');
+  await page.click('#coordinates button');
+  assert.equal(await page.locator('#latitude').evaluate(el => el.validity.valid), false);
+  assert.equal(new URL(page.url()).searchParams.has('latitude'), false);
+  await page.fill('#latitude', '40.7128');
+  await page.press('#latitude', 'Enter');
+  assert.equal(await page.getAttribute('#rotation', 'title'), 'Resume rotation');
+  assert.equal(new URL(page.url()).searchParams.get('longitude'), '-74.006');
+  assert.equal(new URL(page.url()).searchParams.get('latitude'), '40.7128');
+  await page.locator('#earth canvas').press('ArrowRight');
+  await page.click('#reset-view');
+  await page.click('#embed');
+  assert.match(await page.textContent('#snippet'), /longitude: -74\.006, latitude: 40\.7128/);
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await page.click('#wallpaper');
+  assert.equal(await wallpaper.locator('.wallpaper-preview').getAttribute('href'),
+    './wallpaper/?longitude=-74.006&latitude=40.7128');
+  await page.click('#close-wallpaper');
+  assert.equal(await page.getAttribute('#rotation', 'title'), 'Resume rotation');
+  await page.fill('#light', '75');
+  await page.click('#cityLights');
   await page.click('#reset');
+  assert.equal(new URL(page.url()).searchParams.has('longitude'), false);
+  assert.equal(await page.inputValue('#longitude'), '105');
+  assert.equal(await page.inputValue('#latitude'), '35');
   assert.equal(await page.textContent('#light-value'), '100%');
   assert.ok(await page.isChecked('#cityLights'));
   await page.click('#panel-toggle');
@@ -94,12 +123,36 @@ try {
   await page.locator('#rotation').waitFor();
   assert.equal(await page.getAttribute('#rotation', 'title'), 'Resume rotation');
   await page.click('#embed');
-  assert.match(await page.textContent('#snippet'), /longitude: 105\.00, latitude: 35\.00/);
-  await page.goto(new URL('wallpaper/', base).href);
+  assert.match(await page.textContent('#snippet'), /longitude: 105, latitude: 35/);
+  // Keep sunlight fixed so we can compare the exact camera after a full
+  // rotate/stop cycle against the view requested by the wallpaper URL.
+  await page.clock.setFixedTime(new Date('2026-03-20T12:00:00Z'));
+  await page.goto(new URL('wallpaper/?longitude=-74.006&latitude=40.7128', base).href);
   const globe = page.locator('#earth canvas');
   await globe.waitFor({ state: 'visible' });
   assert.equal(await globe.getAttribute('tabindex'), '-1');
   assert.equal(await page.locator('button, a, input').count(), 0);
+  const custom = await globe.screenshot();
+  await page.evaluate(() => {
+    window.livelyPropertyListener('longitude', '0');
+    window.livelyPropertyListener('latitude', '0');
+  });
+  const zero = await globe.screenshot();
+  assert.ok(!zero.equals(custom));
+  await page.evaluate(() => {
+    window.livelyPropertyListener('longitude', '-');
+    window.livelyPropertyListener('latitude', 91);
+  });
+  assert.ok(zero.equals(await globe.screenshot()), 'Invalid coordinates must leave the camera in place');
+  await page.evaluate(() => {
+    window.livelyPropertyListener('longitude', '-74.006');
+    window.livelyPropertyListener('latitude', '40.7128');
+    window.livelyPropertyListener('speed', 60);
+  });
+  await page.waitForTimeout(450);
+  assert.ok(!custom.equals(await globe.screenshot()), 'Rotation must advance from the chosen center');
+  await page.evaluate(() => window.livelyPropertyListener('speed', 0));
+  assert.ok(custom.equals(await globe.screenshot()), 'Speed zero should restore the custom center');
   await page.evaluate(() => {
     window.livelyPropertyListener('stars', false);
     window.livelyPropertyListener('size', 50);

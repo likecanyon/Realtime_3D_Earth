@@ -94,7 +94,7 @@ a:hover, #panel-toggle:hover svg:last-child { color: var(--accent); }
   transform: translateY(-50%);
   right: max(var(--gutter), env(safe-area-inset-right));
   width: var(--panel);
-  max-height: calc(100% - 195px);
+  max-height: calc(100% - 176px);
   overflow: auto;
   scrollbar-width: thin;
   border-radius: 20px;
@@ -119,6 +119,32 @@ a:hover, #panel-toggle:hover svg:last-child { color: var(--accent); }
 .collapsed #panel-toggle { padding: 13px 17px; font-size: 14px; }
 #panel { border-top: 1px solid var(--line); padding: 23px var(--pad) var(--pad); }
 #settings label { gap: 11px; cursor: pointer; }
+#coordinates {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 7px 10px;
+  align-items: end;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+#coordinates label {
+  position: relative; display: grid; min-width: 0; gap: 6px;
+  color: #c6d1e1; font-size: 13px; cursor: text;
+}
+#coordinates label::after {
+  content: '°'; position: absolute; right: 6px; bottom: 6px;
+  color: var(--muted); font-size: 16px; pointer-events: none;
+}
+#coordinates input {
+  width: 100%; min-width: 0; padding: 0 14px 0 7px; height: 36px; border-radius: 8px;
+  font: 470 14px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  background: #050b1680; color: white; border: 1px solid #afcdf038;
+}
+#coordinates input:user-invalid { border-color: #ff9f91; }
+#coordinates button { padding: 0 13px; height: 36px; border-radius: 8px; }
+#coordinate-help { grid-column: 1 / -1; font-size: 11px; color: var(--muted); font-weight: 420; }
+#wallpaper-coordinates { color: var(--accent); }
 label svg { width: 18px; height: 18px; color: #b1bfd3; }
 output, #zoom-value, .clock { font-variant-numeric: tabular-nums; }
 output { margin-left: auto; color: var(--accent); font-size: 13px; font-weight: 570; }
@@ -246,8 +272,9 @@ dialog a:hover { text-decoration: underline; }
 .wallpaper-downloads a:last-child { border: 1px solid var(--line); border-radius: 11px; }
 .wallpaper-downloads .primary:hover { color: #041724; text-decoration: none; }
 
-@media (max-height: 790px) {
+@media (max-height: 805px) {
   #panel { padding-block: 16px; }
+  #coordinates { margin-bottom: 12px; padding-bottom: 12px; }
   .layers { padding-block: 13px; margin-top: 10px; }
   .layers label { min-height: 38px; }
   .adjustments input + label { margin-top: 6px; }
@@ -316,16 +343,18 @@ dialog a:hover { text-decoration: underline; }
   main:not(.collapsed) #settings {
     top: auto; bottom: max(14px, env(safe-area-inset-bottom));
     width: min(480px, 100% - 2 * var(--gutter)); left: 50%;
-    transform: translateX(-50%); max-height: min(380px, 59dvh);
+    transform: translateX(-50%); max-height: min(470px, 59dvh);
   }
   main:not(.collapsed) :is(footer, .view) { visibility: hidden; }
   main:not(.collapsed) #bounds {
-    top: calc(50% - min(190px, 29.5dvh) + 29px);
-    height: calc(100% - min(380px, 59dvh) - 88px);
+    top: calc(50% - min(235px, 29.5dvh) + 29px);
+    height: calc(100% - min(470px, 59dvh) - 88px);
   }
   #panel-toggle { padding-block: 13px; }
   #panel-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
   #panel { padding-block: 12px 16px; }
+  #coordinates { margin-bottom: 10px; padding-bottom: 10px; }
+  #coordinates input { font-size: 16px; }
   .layers { padding-block: 6px; margin-top: 4px; }
   .layers h2 { display: none; }
   .layers label { min-height: 38px; }
