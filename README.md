@@ -35,7 +35,14 @@ Use negative longitude for west and negative latitude for south. **Reset view** 
 
 *Accelerated preview · One rotation in 11 seconds.* [Try the fastest wallpaper setting](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?speed=60) for one rotation every six minutes.
 
-By default, the view stays centered on China as daylight moves across the globe. [Watch 24 hours of sunlight in 10 seconds](https://gaozq.tech/Realtime_3D_Earth/docs/wallpaper-sunlight.webp) to see the city lights come on at dusk.
+<a href="https://gaozq.tech/Realtime_3D_Earth/docs/wallpaper-sunlight.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/wallpaper.jpg">
+    <img src="docs/wallpaper-sunlight.webp" width="960" alt="A day over China with the globe held still as city lights appear at dusk and fade at sunrise">
+  </picture>
+</a>
+
+*Accelerated preview · 24 hours of sunlight in 10 seconds.* The [default wallpaper](https://gaozq.tech/Realtime_3D_Earth/wallpaper/) keeps China in view while sunlight follows your PC's clock.
 
 <a name="live-sunlight-with-lively-wallpaper"></a>
 
