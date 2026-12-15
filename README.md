@@ -26,7 +26,16 @@ Use negative longitude for west and negative latitude for south. **Reset view** 
 
 **[Download the Lively ZIP](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-Lively.zip)** · [Live preview](https://gaozq.tech/Realtime_3D_Earth/wallpaper/) · [4K still image](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-4K.jpg)
 
-[![A clean desktop wallpaper showing China at dusk against a field of stars](docs/wallpaper.jpg)](https://gaozq.tech/Realtime_3D_Earth/wallpaper/)
+<a href="https://gaozq.tech/Realtime_3D_Earth/wallpaper/?speed=60">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/wallpaper.jpg">
+    <img src="docs/wallpaper-rotation.webp" width="960" alt="Earth rotating from dusk over China past the Pacific, the Americas, Europe and Africa, with city lights on the night side">
+  </picture>
+</a>
+
+*Accelerated preview · One rotation in 11 seconds.* [Try the fastest wallpaper setting](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?speed=60) for one rotation every six minutes.
+
+By default, the view stays centered on China as daylight moves across the globe. [Watch 24 hours of sunlight in 10 seconds](https://gaozq.tech/Realtime_3D_Earth/docs/wallpaper-sunlight.webp) to see the city lights come on at dusk.
 
 <a name="live-sunlight-with-lively-wallpaper"></a>
 
