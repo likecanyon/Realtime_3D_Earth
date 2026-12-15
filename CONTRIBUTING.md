@@ -41,6 +41,17 @@ Before submitting a visual change, check a narrow phone layout and a wide deskto
 - Update [CREDITS.md](CREDITS.md) with the source and reuse terms of any new media. Only submit code and assets you can share.
 - Keep changes focused, describe how you tested them and target `main` in your pull request.
 
+## Windows wallpaper
+
+Preview the [clean wallpaper](http://127.0.0.1:8000/wallpaper/) through the same static server. Add `?speed=6` to test rotation. After editing the library, maps, star field, thumbnail or wallpaper files, rebuild and commit the offline archive.
+
+```sh
+python tools/package_wallpaper.py
+python -m zipfile -t downloads/Realtime-3D-Earth-Lively.zip
+```
+
+The ZIP places `LivelyInfo.json`, `LivelyProperties.json` and `index.html` at its root. Lively's WebView2 player serves the modules and textures from a local virtual host. To test the archive on Windows, import it in Lively and check the [customization controls](https://github.com/lively-community/lively/wiki/Web-Guide-IV-%3A-Interaction), including pause, resume and resetting speed to zero.
+
 ## Publishing
 
 The project uses GitHub Pages with **Deploy from a branch**, branch `main`, folder `/ (root)`. A push to `main` triggers deployment. The `.nojekyll` file keeps the site static. Keep page links relative and resolve library assets from `import.meta.url`. If you deploy a fork, update the hosted module URL in `demo/embed.js`, the sharing image URL in `index.html` and the documentation for your domain.

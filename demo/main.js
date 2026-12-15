@@ -1,19 +1,12 @@
-import Earth, { sunPosition } from '../src/earth.js';
+import Earth from '../src/earth.js';
 import { paintSky } from './stars.js';
 import { bindEmbed } from './embed.js';
 
 const $ = selector => document.querySelector(selector);
 const compact = matchMedia('(max-width: 1000px), (max-height: 640px)');
 
-// Frame the terminator at launch, favoring populated longitudes at dusk/dawn.
-// Only the viewpoint changes. The light always follows the real UTC clock.
-function openingView() {
-  const sun = sunPosition();
-  const offset = 74 + 0.45 * sun.latitude;
-  const west = sun.longitude > 30 || sun.longitude < -164;
-  return { longitude: sun.longitude + (west ? -offset : offset), latitude: 26, zoom: 1 };
-}
-const earth = new Earth('#earth', { ...openingView(), wheelZoom: true });
+// Keep the opening camera independent of the Sun and shared with embeds.
+const earth = new Earth('#earth', { wheelZoom: true });
 const original = earth.getOptions();
 const layers = ['clouds', 'cityLights', 'atmosphere'];
 
@@ -82,9 +75,12 @@ $('#zoom').oninput = event => earth.setOptions({ zoom: event.target.valueAsNumbe
 $('#zoom-value').onclick = () => earth.resetZoom();
 $('#minus').onclick = () => earth.setOptions({ zoom: Math.round(earth.getOptions().zoom * 100 - 10) / 100 });
 $('#plus').onclick = () => earth.setOptions({ zoom: Math.round(earth.getOptions().zoom * 100 + 10) / 100 });
-$('#reset-view').onclick = () => earth.setOptions(openingView());
+$('#reset-view').onclick = () => {
+  const { longitude, latitude, zoom } = original;
+  earth.setOptions({ longitude, latitude, zoom });
+};
 $('#reset').onclick = () => {
-  earth.setOptions({ ...original, ...openingView() });
+  earth.setOptions(original);
   layout();
 };
 
@@ -100,7 +96,7 @@ collapse(compact.matches);
 compact.addEventListener('change', () => collapse(compact.matches));
 toggle.onclick = () => collapse(!$('#panel').hidden);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !$('#embed-dialog').open && !$('#panel').hidden) {
+  if (event.key === 'Escape' && !$('dialog[open]') && !$('#panel').hidden) {
     collapse(true);
     toggle.focus();
   }
@@ -135,6 +131,17 @@ function showUTC() {
 showUTC();
 setInterval(showUTC, 1000);
 bindEmbed(earth);
+const wallpaper = $('#wallpaper-dialog');
+$('#wallpaper').onclick = () => wallpaper.showModal();
+$('#close-wallpaper').onclick = () => wallpaper.close();
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+}
 
 let timer;
 paintSky($('#stars'));

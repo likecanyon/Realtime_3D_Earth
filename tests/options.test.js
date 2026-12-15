@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { configure, defaults } from '../src/options.js';
 
+test('the default camera faces China', () => {
+  assert.equal(defaults.longitude, 105);
+  assert.equal(defaults.latitude, 35);
+});
+
 test('preserves unrelated values and normalizes geographic bounds', () => {
   const options = configure(defaults, { longitude: -541, latitude: 94, rotationSpeed: -3 });
   assert.equal(options.longitude, 179);

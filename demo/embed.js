@@ -51,12 +51,7 @@ export function bindEmbed(earth) {
   });
   dialog.querySelector('fieldset').addEventListener('change', update);
   dialog.querySelector('#close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
+
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);

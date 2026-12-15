@@ -65,7 +65,8 @@ header { top: max(30px, 4dvh, env(safe-area-inset-top)); }
 nav, footer a { pointer-events: auto; }
 h1 { font-size: 21px; font-weight: 620; letter-spacing: -.8px; gap: 10px; }
 nav { gap: 32px; font-size: 14px; font-weight: 520; }
-nav a { gap: 9px; color: #dce4ef; min-height: 40px; }
+nav a, #wallpaper { gap: 9px; color: #dce4ef; min-height: 40px; }
+#wallpaper:hover { color: var(--accent); }
 nav svg { width: 18px; height: 18px; }
 a:hover, #panel-toggle:hover svg:last-child { color: var(--accent); }
 .primary {
@@ -230,6 +231,20 @@ dialog a:hover { text-decoration: underline; }
 .attribution, .attribution a { font-size: 12px; }
 .attribution { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; }
 #copy svg { width: 17px; }
+#wallpaper-dialog { width: min(535px, 94vw); }
+#wallpaper-title { font-size: 21px; letter-spacing: -.6px; font-weight: 600; }
+.wallpaper-preview { display: block; position: relative; margin: 15px 0 18px; }
+.wallpaper-preview img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.wallpaper-preview span {
+  position: absolute; bottom: 10px; right: 10px; padding: 5px 10px; display: flex;
+  align-items: center; gap: 4px; background: #141f32df; color: white; border-radius: 8px;
+}
+.wallpaper-preview svg { width: 14px; }
+.wallpaper-preview:hover span { color: var(--accent); }
+.wallpaper-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.wallpaper-downloads a { flex: auto; justify-content: center; min-height: 40px; }
+.wallpaper-downloads a:last-child { border: 1px solid var(--line); border-radius: 11px; }
+.wallpaper-downloads .primary:hover { color: #041724; text-decoration: none; }
 
 @media (max-height: 790px) {
   #panel { padding-block: 16px; }
@@ -254,8 +269,8 @@ dialog a:hover { text-decoration: underline; }
   h1 { font-size: clamp(15px, 4vw, 19px); gap: 6px; letter-spacing: -.55px; }
   h1 img { width: 30px; height: 30px; }
   nav { gap: 6px; }
-  nav a { width: 32px; justify-content: center; }
-  nav a span { display: none; }
+  nav a, #wallpaper { width: 30px; justify-content: center; }
+  nav span { display: none; }
   .primary { height: 36px; padding: 0 12px; font-size: 13px; gap: 6px; }
   #embed svg { width: 16px; }
   #settings, .collapsed #settings { top: max(78px, calc(env(safe-area-inset-top) + 56px)); }
@@ -269,10 +284,16 @@ dialog a:hover { text-decoration: underline; }
   .fallback { width: 90%; bottom: 95px; }
   .clock div { font-size: 14px; }
 }
+@media (max-width: 410px) {
+  nav { gap: 3px; }
+  #embed svg { display: none; }
+}
 @media (max-width: 370px) {
   :root { --gutter: 12px; }
+  h1 { font-size: 14px; gap: 4px; white-space: nowrap; }
+  h1 img { width: 25px; height: 25px; }
   nav { gap: 2px; }
-  #embed svg { display: none; }
+  nav a, #wallpaper { width: 27px; }
   #embed { padding: 0 10px; }
   .dock .icon-button { width: 33px; }
   .dock i { margin-inline: 1px; }

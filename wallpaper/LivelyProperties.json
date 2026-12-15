@@ -1,0 +1,21 @@
+{
+  "speed": {
+    "type": "slider",
+    "text": "Rotation speed (degrees per minute, 0 faces China)",
+    "min": 0, "max": 60, "value": 0, "step": 1
+  },
+  "size": {
+    "type": "slider",
+    "text": "Globe size (%)",
+    "min": 35, "max": 90, "value": 80, "step": 1
+  },
+  "position": {
+    "type": "slider",
+    "text": "Horizontal position (%)",
+    "min": 20, "max": 80, "value": 50, "step": 1
+  },
+  "clouds": { "type": "checkbox", "text": "Clouds", "value": true },
+  "cityLights": { "type": "checkbox", "text": "City lights", "value": true },
+  "atmosphere": { "type": "checkbox", "text": "Atmosphere", "value": true },
+  "stars": { "type": "checkbox", "text": "Stars", "value": true }
+}

@@ -20,6 +20,12 @@ try {
   context.on('weberror', error => errors.push(error.error().message));
   const response = await page.goto(base);
   assert.equal(response.status(), 200);
+  await page.click('#wallpaper');
+  const wallpaper = page.locator('#wallpaper-dialog');
+  assert.ok(await wallpaper.isVisible());
+  assert.equal(await wallpaper.locator('a[download]').count(), 2);
+  assert.equal(await wallpaper.locator('.wallpaper-preview').getAttribute('href'), './wallpaper/');
+  await page.click('#close-wallpaper');
   await page.click('#rotation');
   assert.equal(await page.getAttribute('#rotation', 'title'), 'Resume rotation');
   await page.fill('#zoom', '150');
@@ -60,6 +66,11 @@ try {
   await page.keyboard.press('Escape');
   await page.click('#zoom-value');
   assert.equal(await page.textContent('#zoom-value'), '100%');
+  await page.locator('#earth canvas').press('ArrowRight');
+  await page.click('#reset-view');
+  await page.click('#embed');
+  assert.match(await page.textContent('#snippet'), /longitude: 105\.00, latitude: 35\.00/);
+  await page.keyboard.press('Escape');
   await page.click('#reset');
   assert.equal(await page.textContent('#light-value'), '100%');
   assert.ok(await page.isChecked('#cityLights'));
@@ -82,8 +93,26 @@ try {
   await page.reload();
   await page.locator('#rotation').waitFor();
   assert.equal(await page.getAttribute('#rotation', 'title'), 'Resume rotation');
+  await page.click('#embed');
+  assert.match(await page.textContent('#snippet'), /longitude: 105\.00, latitude: 35\.00/);
+  await page.goto(new URL('wallpaper/', base).href);
+  const globe = page.locator('#earth canvas');
+  await globe.waitFor({ state: 'visible' });
+  assert.equal(await globe.getAttribute('tabindex'), '-1');
+  assert.equal(await page.locator('button, a, input').count(), 0);
+  await page.evaluate(() => {
+    window.livelyPropertyListener('stars', false);
+    window.livelyPropertyListener('size', 50);
+    window.livelyPropertyListener('speed', 6);
+    window.livelyWallpaperPlaybackChanged('{"IsPaused":true}');
+  });
+  assert.ok(await page.isHidden('#stars'));
+  const paused = await globe.screenshot();
+  await page.evaluate(() => window.livelyWallpaperPlaybackChanged({ IsPaused: false }));
+  await page.evaluate(() => window.livelyPropertyListener('size', 80));
+  assert.ok(!paused.equals(await globe.screenshot()), 'Wallpaper size must update after resuming');
   assert.deepEqual(errors, []);
-  console.log('Demo, clipboard, responsive settings, reduced motion and both embeds passed.');
+  console.log('Demo, clipboard, responsive settings, reduced motion, both embeds and wallpaper passed.');
 } finally {
   await browser.close();
 }

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Realtime 3D Earth · Windows wallpaper</title>
+  <meta name="description" content="China seen from orbit under current UTC sunlight. Imagery by NASA Earth Observatory.">
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; overflow: hidden; background: #02040a; }
+    #stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* Keep the WebGL buffer square even on an ultrawide desktop. */
+    #earth {
+      position: absolute; top: 49%; left: 50%;
+      width: 100vmin; height: 100vmin;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div id="earth"></div>
+</body>
+</html>

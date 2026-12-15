@@ -22,6 +22,7 @@
       <nav aria-label="Resources">
         <a href="https://github.com/likecanyon/Realtime_3D_Earth#readme" target="_blank" rel="noopener" aria-label="Documentation"><svg aria-hidden="true"><use href="./demo/icons.svg#book"/></svg><span>Docs</span></a>
         <a href="https://github.com/likecanyon/Realtime_3D_Earth" target="_blank" rel="noopener" aria-label="GitHub repository"><svg aria-hidden="true"><use href="./demo/icons.svg#github"/></svg><span>GitHub</span></a>
+        <button id="wallpaper" aria-label="Windows wallpaper" title="Windows wallpaper" aria-haspopup="dialog"><svg aria-hidden="true"><use href="./demo/icons.svg#monitor"/></svg><span>Wallpaper</span></button>
         <button class="primary" id="embed"><svg aria-hidden="true"><use href="./demo/icons.svg#code"/></svg> Embed</button>
       </nav>
     </header>
@@ -71,6 +72,23 @@
       <a href="https://github.com/likecanyon/Realtime_3D_Earth/blob/main/CREDITS.md" target="_blank" rel="noopener">Imagery by <strong>NASA</strong> <svg aria-hidden="true"><use href="./demo/icons.svg#external"/></svg></a>
     </footer>
   </main>
+
+  <dialog id="wallpaper-dialog" class="glass" aria-labelledby="wallpaper-title">
+    <div class="dialog-head">
+      <h2 id="wallpaper-title">Windows wallpaper</h2>
+      <button id="close-wallpaper" class="icon-button" aria-label="Close"><svg aria-hidden="true"><use href="./demo/icons.svg#close"/></svg></button>
+    </div>
+    <a class="wallpaper-preview" href="./wallpaper/" target="_blank" rel="noopener">
+      <img src="./docs/wallpaper.jpg" width="800" height="450" loading="lazy" alt="China at dusk, surrounded by stars">
+      <span>Live preview <svg aria-hidden="true"><use href="./demo/icons.svg#external"/></svg></span>
+    </a>
+    <p>Drag the ZIP into <a href="https://www.rocksdanister.com/lively/" target="_blank" rel="noopener">Lively Wallpaper</a> for a live view over China. Sunlight follows UTC even offline. Use <strong>Customize</strong> to turn on rotation.</p>
+    <div class="wallpaper-downloads">
+      <a class="primary" href="./downloads/Realtime-3D-Earth-Lively.zip" download>Live wallpaper · ZIP</a>
+      <a href="./downloads/Realtime-3D-Earth-4K.jpg" download>4K image · JPG</a>
+    </div>
+    <p class="attribution">For a still background, save the JPG and select <strong>Set as desktop background</strong> in Windows.</p>
+  </dialog>
 
   <dialog id="embed-dialog" class="glass" aria-labelledby="embed-title">
     <div class="dialog-head"><h2 id="embed-title"><svg aria-hidden="true"><use href="./demo/icons.svg#code"/></svg> Embed Earth</h2><button id="close" class="icon-button " aria-label="Close" title="Close"><svg aria-hidden="true"><use href="./demo/icons.svg#close"/></svg></button></div>

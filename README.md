@@ -1,12 +1,32 @@
 # Realtime_3D_Earth
 
-A WebGL2 globe for websites, built with vanilla JavaScript. Watch sunrise move across NASA imagery, drag to a different hemisphere, or place Earth behind a full-width hero. The library has **zero runtime dependencies**, needs no build step and makes no API calls.
+An interactive WebGL2 globe for websites and a live wallpaper for Windows. Earth opens with **China facing the viewer at 105°E, 35°N**. Watch the day–night boundary move across NASA imagery or drag to a different hemisphere. The JavaScript library has **zero runtime dependencies** and needs no build step or API key.
 
-**[Explore the live demo](https://gaozq.tech/Realtime_3D_Earth/)** · [Installation](#installation) · [Configuration](#configuration) · [API](#api) · [Contributing](CONTRIBUTING.md)
+**[Explore the live demo](https://gaozq.tech/Realtime_3D_Earth/)** · [Windows wallpaper](#windows-wallpaper) · [Installation](#installation) · [Configuration](#configuration) · [API](#api) · [Contributing](CONTRIBUTING.md)
 
-[![Desktop demo showing sunrise over Africa, city lights across Europe and the globe settings](docs/earth.jpg)](https://gaozq.tech/Realtime_3D_Earth/)
+[![China at dusk with city lights across East Asia and the globe settings open](docs/earth.jpg)](https://gaozq.tech/Realtime_3D_Earth/)
 
 The Sun follows the device's UTC clock. Daytime color, cloud cover and city lights come from historical [NASA Earth Observatory composites](CREDITS.md). Dragging moves the camera independently of the Sun. Pausing rotation keeps sunrise and sunset moving.
+
+The demo starts rotating from China. To keep China in view, pause rotation and click **Reset view**. For a fixed camera in your own website, pass `{ autoRotate: false }`.
+
+## Windows wallpaper
+
+**[Download the live ZIP](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-Lively.zip)** · [Download the 4K still](https://gaozq.tech/Realtime_3D_Earth/downloads/Realtime-3D-Earth-4K.jpg) · [Live preview](https://gaozq.tech/Realtime_3D_Earth/wallpaper/)
+
+[![A clean desktop wallpaper showing China at dusk against a field of stars](docs/wallpaper.jpg)](https://gaozq.tech/Realtime_3D_Earth/wallpaper/)
+
+### Live sunlight with Lively Wallpaper
+
+1. Install the free, open-source [Lively Wallpaper](https://www.rocksdanister.com/lively/) for Windows 10 or 11. Use the current version with its WebView2 player.
+2. Download **Realtime-3D-Earth-Lively.zip** above. Drag the ZIP directly into Lively and select **Realtime 3D Earth** in the library. Keep the ZIP compressed.
+3. Right-click the wallpaper and choose **Customize** to change rotation speed, globe size, horizontal position, clouds, city lights, atmosphere or stars.
+
+The ZIP includes the renderer and all four images. It works offline without a local server. At speed **0**, the camera stays above China and sunlight updates every 30 seconds. At **6 degrees per minute**, the globe completes one rotation per hour. Setting the speed back to 0 restores the China view. [Preview a rotating globe](https://gaozq.tech/Realtime_3D_Earth/wallpaper/?speed=6).
+
+### Static background without an app
+
+Save the **3840 × 2160 JPG** above. In File Explorer, right-click the image and choose **Set as desktop background**. The still captures dusk over China. Both downloads are also available from **Wallpaper** in the demo.
 
 ## Installation
 
@@ -103,7 +123,7 @@ Pass any of the following options to the constructor or `earth.setOptions()`. Un
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `longitude`, `latitude` | `106`, `26` | Geographic center in degrees east and north. Longitude wraps and latitude is clamped to ±90°. |
+| `longitude`, `latitude` | `105`, `35` | Geographic center in degrees east and north, initially over China. Longitude wraps and latitude is clamped to ±90°. |
 | `centerX`, `centerY` | `0.5`, `0.5` | Screen position as fractions of host width and height from the top left. |
 | `size` | `0.88` | Positive diameter as a fraction of the shorter host side at zoom 1. |
 | `zoom` | `1` | Magnification, clamped to the zoom limits. |
@@ -168,6 +188,8 @@ The fragment shader projects three 2048 × 1024 WebP maps onto an orthographic s
 | [src/options.js](src/options.js), [src/interaction.js](src/interaction.js), [src/toolbar.js](src/toolbar.js) | Validation, input and optional controls |
 | [assets/](assets/) | Local NASA maps and fallback poster |
 | [index.html](index.html) and [demo/](demo/) | Full-screen demo, star field and embed generator |
+| [wallpaper/](wallpaper/) and [downloads/](downloads/) | Desktop view, Lively settings, offline ZIP and 4K image |
+| [tools/package_wallpaper.py](tools/package_wallpaper.py) | Rebuild the Lively ZIP using the Python standard library |
 | [tests/](tests/) and [docs/](docs/) | Tests and browser screenshots, including the [embed dialog](docs/embed.jpg) |
 
 ## Development and deployment

@@ -1,7 +1,7 @@
 // Angles and speeds use geographic degrees and seconds throughout the public API.
 export const defaults = Object.freeze({
-  longitude: 106,
-  latitude: 26,
+  longitude: 105,
+  latitude: 35,
   autoRotate: true,
   rotationSpeed: 1.5,
   zoom: 1,
