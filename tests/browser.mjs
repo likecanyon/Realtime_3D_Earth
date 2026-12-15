@@ -77,9 +77,35 @@ try {
   await touch("touchEnd", []);
   assert.notEqual((await options()).longitude, dragged.longitude);
 
+  await touch("touchStart", [{ x: x - 50, y, id: 1 }, { x: x + 50, y, id: 2 }]);
+  await touch("touchMove", [{ x: x - 75, y, id: 1 }, { x: x + 75, y, id: 2 }]);
+  await touch("touchEnd", []);
+  assert.ok(Math.abs((await options()).zoom - 1.65) < 0.01, "Pinch must scale by the distance ratio");
+  await page.evaluate(() => earth.resetZoom());
+
+  // Low FPS must still advance, even when its interval exceeds the usual
+  // time-step cap. Hidden globes should stop integrating camera motion.
   const stopped = await options();
-  await page.evaluate(() => earth.resume());
+  await page.evaluate(() => { earth.setOptions({ fps: 2 }); earth.resume(); });
   await page.waitForFunction(lon => earth.getOptions().longitude !== lon, stopped.longitude);
+  await page.evaluate(() => {
+    earth.setOptions({ fps: 30 });
+    document.querySelector("#a").style.transform = "translateY(150vh)";
+  });
+  await page.waitForFunction(() => document.querySelector("#a").getBoundingClientRect().top > innerHeight);
+  await page.evaluate(() => new Promise(resolve => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.querySelector("#a"));
+  }));
+  const offscreen = await options();
+  await page.waitForTimeout(160);
+  assert.equal((await options()).longitude, offscreen.longitude);
+  await page.evaluate(() => { document.querySelector("#a").style.transform = ""; });
+  await page.waitForFunction(lon => earth.getOptions().longitude !== lon, offscreen.longitude);
   await page.evaluate(() => earth.pause());
   assert.equal((await options()).autoRotate, false);
   await canvas.press("Space");
